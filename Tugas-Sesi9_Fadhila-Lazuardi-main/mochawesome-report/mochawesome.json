@@ -1,0 +1,119 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2025-08-11T14:32:38.186Z",
+    "end": "2025-08-11T14:32:46.062Z",
+    "duration": 7876,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "8db6989a-89ee-4c24-831e-a80fdbc5e598",
+      "title": "",
+      "fullFile": "E:\\Dil\\QA\\tugas sesi 9\\test\\sesi9.js",
+      "file": "\\test\\sesi9.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "d5c85f19-8087-4f7f-a8de-fcd0bcfa4854",
+          "title": "Google Search Test",
+          "fullFile": "E:\\Dil\\QA\\tugas sesi 9\\test\\sesi9.js",
+          "file": "\\test\\sesi9.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Google Search Test\"",
+              "fullTitle": "Google Search Test \"before all\" hook in \"Google Search Test\"",
+              "timedOut": false,
+              "duration": 1390,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "console.log('ini di dalam before() hook')\ndriver = await new Builder().forBrowser('chrome').build();",
+              "err": {},
+              "uuid": "a76e9cda-d6ef-44bd-b4fe-0a50214b3071",
+              "parentUUID": "d5c85f19-8087-4f7f-a8de-fcd0bcfa4854",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Visit SauceDemo dan cek page title",
+              "fullTitle": "Google Search Test Visit SauceDemo dan cek page title",
+              "timedOut": false,
+              "duration": 6458,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await new Builder().forBrowser('chrome').build();\nawait driver.get('https://www.saucedemo.com/');\n  // Cek page title\nlet title = await driver.getTitle();\nassert.strictEqual(title, 'Swag Labs');  // Pastikan judul halaman sesuai dengan yang diharapkan\n//input\n // Cari elemen input username dan password\nlet inputUsername = await driver.findElement(By.css('[data-test=\"username\"]'));\nlet inputPassword = await driver.findElement(By.xpath('//*[@data-test=\"password\"]'));\nlet buttonLogin = await driver.findElement(By.className('submit-button btn_action'));\n// Isi username dan password\nawait inputUsername.sendKeys('standard_user');\nawait inputPassword.sendKeys('secret_sauce');\n // Klik tombol login\nawait buttonLogin.click();\n//tunggu element tampil\nlet buttonCart = await driver.wait(\n  until.elementLocated(By.xpath('//*[@data-test=\"shopping-cart-link\"]')),\n  10000\n);\nawait driver.wait(until.elementIsVisible(buttonCart), 5000, 'Shopping cart harus tampil');\n//assert : element ada\nawait buttonCart.click();\n//assert : text dalam element benar\nlet textAppLogo = await driver.findElement(By.className('app_logo'))\nlet logotext = await textAppLogo.getText()\nassert.strictEqual(logotext, 'Swag Labs')\nawait driver.sleep(2000)\n\n   // Tunggu dropdown muncul dan visible\nconst dropdownSort = await driver.wait(\n  until.elementLocated(By.css('select[data-test=\"product-sort-container\"]')),\n  10000\n);\nawait driver.wait(until.elementIsVisible(dropdownSort), 5000);\nawait dropdownSort.click();\n\n// Tunggu option dengan value \"az\" lalu klik\nconst option = await driver.wait(\n  until.elementLocated(By.xpath('//option[@value=\"az\"]')),\n  5000\n);\nawait option.click();",
+              "err": {},
+              "uuid": "fdcdf29b-5f25-40e2-ac81-8079404a5ac9",
+              "parentUUID": "d5c85f19-8087-4f7f-a8de-fcd0bcfa4854",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "fdcdf29b-5f25-40e2-ac81-8079404a5ac9"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 6458,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 60000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 60000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "10.8.2"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.2.0"
+    }
+  }
+}

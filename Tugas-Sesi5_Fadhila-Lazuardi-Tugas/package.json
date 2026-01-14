@@ -1,0 +1,21 @@
+{
+  "name": "tugas-sesi-7",
+  "version": "1.0.0",
+  "main": "GetUser.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "chai": "^5.2.1"
+  },
+  "devDependencies": {
+    "node-fetch": "^3.3.2"
+  }
+}
